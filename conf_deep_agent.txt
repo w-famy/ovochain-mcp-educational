@@ -1,0 +1,9 @@
+{
+    "mcp": {
+        "servers": {
+            "mcp_ovocore_test": {
+                "url": "http://ip_server:8000/"
+            }
+        }
+    },
+}

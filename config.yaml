@@ -1,0 +1,81 @@
+workspace:
+  root: "./workspace_test"
+  mcp_root: "./mcp_data"
+  logseq_root: "./logseq_graph"
+
+git:
+  enabled: true
+  repo_path: "./workspace_test"
+  auto_branch: true
+  branch_prefix: "ai/"
+  sign_commits: false
+  tag_runs: false
+
+execution:
+  timeout: 60
+  max_stdout_bytes: 262144
+  max_stderr_bytes: 131072
+  workdir: "./workspace_test"
+  # Path to the specific python interpreter to use (e.g. inside a venv)
+  # If null/empty, uses the system python or the one running the server
+  venv_python: null 
+  allowed_commands:
+    - pytest
+    - mypy
+    - ruff
+    - python
+    - git
+    - ls
+    - echo
+  env_allowlist:
+    - "PYTHONPATH"
+    - "POETRY_VIRTUALENVS_IN_PROJECT"
+  # Optionals
+  presets:
+    pytest: ["-q", "-r", "a"]
+    mypy: []
+  default_tests_path: "tests"
+  log_level: "INFO"
+
+security:
+  deny_paths:
+    - "~/.ssh"
+    - "/etc"
+    - "~/.gnupg"
+    - "~/.config"
+    - "/root"
+  sensitive_patterns:
+    - ".env"
+    - "*.key"
+    - "*.pem"
+    - "id_rsa"
+    - "config.yaml"
+  max_file_size_mb: 5
+  follow_symlinks: false
+  require_git_clean: false
+  restrict_to_workspace: true
+  ignore_dirs:
+    - ".git"
+    - ".venv"
+    - "__pycache__"
+    - "node_modules"
+    - ".mypy_cache"
+    - ".ruff_cache"
+
+code_analysis:
+  extract_types: true
+  extract_docstrings: true
+  find_patterns:
+    - name: crypto_usage
+      ast_imports: ["pysodium", "nacl", "blake3"]
+    - name: zkp_patterns
+      regex: ["proof", "zkp", "bulletproof", "zk-SNARK", "zk-STARK"]
+    - name: ed25519_usage
+      regex: ["ed25519", "ristretto"]
+
+logseq:
+  path: "./logseq_graph"
+  guidelines_pages:
+    - "OVOCHAIN/Architecture"
+    - "OVOCHAIN/Crypto Guidelines"
+    - "OVOCHAIN/Code Patterns"
